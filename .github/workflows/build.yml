@@ -22,7 +22,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if ($env:VERSION -notmatch '^3\.\d+\.\d+$') { throw '版本号格式错误' }
-          $sha = gh api "repos/FreeRDP/FreeRDP/commits/tags/$env:VERSION" --jq .sha
+          $sha = gh api "repos/FreeRDP/FreeRDP/commits/$env:VERSION" --jq .sha
           if ($sha -notmatch '^[a-f0-9]{40}$') { throw '找不到版本' }
           if ($env:VERSION -eq '3.35.0' -and $sha -ne '61927fa6a2a2176434cf9135bb70a0081da05e48') { throw '上游标签发生变化' }
           "sha=$sha" >> $env:GITHUB_OUTPUT
