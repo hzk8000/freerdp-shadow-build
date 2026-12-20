@@ -63,7 +63,8 @@ jobs:
           }
           $result = .\dist\freerdp-shadow-cli.exe /version 2>&1 | Out-String
           Write-Host $result
-          if ($LASTEXITCODE -or !$result.Contains($env:VERSION)) { throw '版本验证失败' }
+          if ($LASTEXITCODE -notin 0,-2003 -or !$result.Contains("FreeRDP version $env:VERSION ")) { throw '版本验证失败' }
+          $global:LASTEXITCODE = 0
           $hash = (Get-FileHash dist/$($exe.Name) -Algorithm SHA256).Hash.ToLower()
           "$hash  $($exe.Name)" | Set-Content dist/SHA256SUMS.txt -Encoding ascii
           Copy-Item LICENSE dist/FreeRDP-LICENSE.txt
